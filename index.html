@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "amazon-orange": "#ff9900",
+                        "amazon-dark": "#1a3262",
+                        "amazon-light": "#344d7d",
+                        "amazon-text": "#f2f2f2"
+                    },
+                },
+            },
+        };
+    </script>
+    
+</head>
+
+<body class="bg-amazon-text">
+    <!-- Navigation Header -->
+    <header class="bg-amazon-dark text-amazon-text sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-3">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="text-2xl font-bold text-amazon-orange">
+                        Shopify
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+                    <div class="flex w-full">
+                        <input type="text" placeholder="Search products..."
+                            class="flex-1 px-4 py-2 bg-amazon-text  text-black rounded-l-md focus:outline-0 focus:ring-2 focus:ring-amazon-orange" />
+                        <button class="bg-amazon-orange px-6 py-2 rounded-r-md hover:bg-orange-500 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="nav-link text-amazon-orange font-semibold">Home</a>
+                    <a href="product.html" class="nav-link hover:text-amazon-orange transition-colors">Products</a>
+                    <a href="contact.html" class="nav-link hover:text-amazon-orange transition-colors">Contact</a>
+                    <div class="flex items-center space-x-1 cursor-pointer hover:text-amazon-orange transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M7.2998 5H22L20 12H8.37675M21 16H9L7 3H4M4 8H2M5 11H2M6 14H2M10 20C10 20.5523 9.55228 21 9 21C8.44772 21 8 20.5523 8 20C8 19.4477 8.44772 19 9 19C9.55228 19 10 19.4477 10 20ZM21 20C21 20.5523 20.5523 21 20 21C19.4477 21 19 20.5523 19 20C19 19.4477 19.4477 19 20 19C20.5523 19 21 19.4477 21 20Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Cart</span>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden">
+                    <svg id="menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-amazon-light border-t border-amazon-orange">
+                <div class="px-4 py-3 space-y-3">
+                    <a href="index.html" class="block text-amazon-orange font-semibold py-2">Home</a>
+                    <a href="product.html"
+                        class="block text-white hover:text-amazon-orange transition-colors py-2">Products</a>
+                    <a href="contact.html"
+                        class="block text-white hover:text-amazon-orange transition-colors py-2">Contact</a>
+                    <div class="flex items-center space-x-1 cursor-pointer hover:text-amazon-orange transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M7.2998 5H22L20 12H8.37675M21 16H9L7 3H4M4 8H2M5 11H2M6 14H2M10 20C10 20.5523 9.55228 21 9 21C8.44772 21 8 20.5523 8 20C8 19.4477 8.44772 19 9 19C9.55228 19 10 19.4477 10 20ZM21 20C21 20.5523 20.5523 21 20 21C19.4477 21 19 20.5523 19 20C19 19.4477 19.4477 19 20 19C20.5523 19 21 19.4477 21 20Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Cart</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-amazon-light py-20">
+        <div class="container mx-auto px-4 text-center fade-in">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6  text-amazon-text">
+                Welcome to Shopify
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 fade-in-delay text-amazon-text">
+                Discover amazing products at unbeatable prices
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-delay-2">
+                <a href="product.html"
+                    class="bg-amazon-orange hover:bg-orange-500 text-amazon-text font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                    Shop Now
+                </a>
+                <a href="#featured"
+                    class="border-2 border-amazon-text hover:bg-amazon-text hover:text-amazon-dark text-amazon-text font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-16 bg-amazon-text">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amazon-dark">
+                Shop by Category
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <div
+                    class="category-card bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-semibold mb-2">Electronics</h3>
+                    <p class="text-gray-600">Latest gadgets and tech</p>
+                </div>
+                <div
+                    class="category-card bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-4xl mb-4">👕</div>
+                    <h3 class="text-xl font-semibold mb-2">Fashion</h3>
+                    <p class="text-gray-600">Trendy clothing for all</p>
+                </div>
+                <div
+                    class="category-card bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="text-xl font-semibold mb-2">
+                        Home & Garden
+                    </h3>
+                    <p class="text-gray-600">Everything for your home</p>
+                </div>
+                <div
+                    class="category-card bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="text-xl font-semibold mb-2">Books</h3>
+                    <p class="text-gray-600">
+                        Knowledge at your fingertips
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amazon-dark">
+                Featured Products
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div
+                    class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48">
+                        <img class="h-[100%] w-[100%]" src="img/laptop.webp" alt="laptop">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">
+                            Premium Laptop
+                        </h3>
+                        <p class="text-gray-600 mb-3">
+                            High-performance laptop
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-amazon-orange">$999</span>
+                            <button
+                                class="bg-amazon-orange hover:bg-orange-500 text-white px-4 py-2 rounded transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div
+                    class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48">
+                        <img class="h-[100%] w-[100%]" src="img/earphone.webp" alt="earphone">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">
+                            Wireless Headphones
+                        </h3>
+                        <p class="text-gray-600 mb-3">
+                            Crystal clear sound quality
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-amazon-orange">$199</span>
+                            <button
+                                class="bg-amazon-orange hover:bg-orange-500 text-white px-4 py-2 rounded transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div
+                    class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48">
+                        <img class="h-[100%] w-[100%]" src="img/mobile.webp" alt="smartPhone">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">
+                            Smartphone
+                        </h3>
+                        <p class="text-gray-600 mb-3">
+                            Latest flagship model
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-amazon-orange">$799</span>
+                            <button
+                                class="bg-amazon-orange hover:bg-orange-500 text-white px-4 py-2 rounded transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div
+                    class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48">
+                        <img class="h-[100%] w-[100%]" src="img/watch.webp" alt="smartWatch">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">
+                            Smart Watch
+                        </h3>
+                        <p class="text-gray-600 mb-3">
+                            Track your fitness goals
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-amazon-orange">$299</span>
+                            <button
+                                class="bg-amazon-orange hover:bg-orange-500 text-white px-4 py-2 rounded transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-amazon-dark text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Stay Updated</h2>
+            <p class="text-xl mb-8">
+                Get the latest deals and offers delivered to your inbox
+            </p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Enter your email"
+                    class="flex-1 px-4 py-3 bg-amazon-text text-black rounded-l-lg focus:outline-none focus:ring-2 focus:ring-amazon-orange" />
+                <button class="bg-amazon-orange hover:bg-orange-500 px-6 py-3 rounded-r-lg transition-colors">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amazon-light text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-amazon-orange">
+                        Shopify
+                    </h3>
+                    <p class="text-gray-300">
+                        Your trusted online shopping destination for quality
+                        products at affordable prices.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="index.html"
+                                class="text-gray-300 hover:text-amazon-orange transition-colors">Home</a>
+                        </li>
+                        <li>
+                            <a href="product.html"
+                                class="text-gray-300 hover:text-amazon-orange transition-colors">Products</a>
+                        </li>
+                        <li>
+                            <a href="contact.html"
+                                class="text-gray-300 hover:text-amazon-orange transition-colors">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-amazon-orange transition-colors">Help Center</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-amazon-orange transition-colors">Returns</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-amazon-orange transition-colors">Shipping
+                                Info</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-amazon-orange transition-colors">Facebook</a>
+                        <a href="#" class="text-gray-300 hover:text-amazon-orange transition-colors">Twitter</a>
+                        <a href="#" class="text-gray-300 hover:text-amazon-orange transition-colors">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t  mt-8 pt-8 text-center">
+                <p class="text-gray-300">
+                    &copy; 2025 Shopify. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpen = document.getElementById('menu-open');
+            const menuClose = document.getElementById('menu-close');
+
+            mobileMenuButton.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+                menuOpen.classList.toggle('hidden');
+                menuClose.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>
